@@ -1,0 +1,207 @@
+/* CSS Reset */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* CSS Variables matching carlagriffiths.co.uk */
+:root {
+    --color-primary: #386600;
+    --color-secondary: #4e8e00;
+    --color-background: #fcfcfc;
+    --color-foreground: #333333;
+    --color-foreground-light: #666666;
+    --font-body: 'Open Sans', sans-serif;
+    --font-heading: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    --font-display: 'Courier Prime', monospace;
+    --content-width: 620px;
+    --spacing-xs: 0.5rem;
+    --spacing-sm: 1rem;
+    --spacing-md: 1.5rem;
+    --spacing-lg: 2rem;
+    --spacing-xl: 3rem;
+}
+
+/* Base Styles */
+html {
+    font-size: 100%;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-body);
+    font-size: 1.125rem;
+    line-height: 1.6;
+    color: var(--color-foreground);
+    background-color: var(--color-background);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* Site Layout */
+.site-wrapper {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Header */
+.site-header {
+    max-width: var(--content-width);
+    width: 100%;
+    margin: 0 auto;
+    padding: var(--spacing-lg) var(--spacing-md);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.site-title a {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    color: var(--color-primary);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.site-title a:hover {
+    color: var(--color-secondary);
+}
+
+.site-nav a {
+    font-size: 0.95rem;
+    color: var(--color-foreground-light);
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.site-nav a:hover,
+.site-nav a.active {
+    color: var(--color-primary);
+}
+
+/* Main Content */
+.site-content {
+    flex: 1;
+    max-width: var(--content-width);
+    width: 100%;
+    margin: 0 auto;
+    padding: 0 var(--spacing-md);
+}
+
+/* About Section */
+.about-section h1 {
+    font-family: var(--font-heading);
+    font-size: 2rem;
+    font-weight: 600;
+    color: var(--color-foreground);
+    margin-bottom: var(--spacing-lg);
+}
+
+.profile-image {
+    margin-bottom: var(--spacing-lg);
+}
+
+.profile-image img {
+    width: 100%;
+    max-width: 400px;
+    height: auto;
+    border-radius: 4px;
+}
+
+.bio {
+    margin-bottom: var(--spacing-lg);
+}
+
+.bio .tagline {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    color: var(--color-primary);
+    margin-bottom: var(--spacing-md);
+    font-weight: 600;
+}
+
+.bio p {
+    margin-bottom: var(--spacing-sm);
+}
+
+.bio p:last-child {
+    margin-bottom: 0;
+}
+
+/* Social Links */
+.social-links {
+    display: flex;
+    gap: var(--spacing-md);
+    margin-top: var(--spacing-xl);
+}
+
+.social-links a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    color: var(--color-foreground-light);
+    transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.social-links a:hover {
+    color: var(--color-primary);
+    transform: translateY(-2px);
+}
+
+.social-links svg {
+    width: 24px;
+    height: 24px;
+}
+
+/* Footer */
+.site-footer {
+    max-width: var(--content-width);
+    width: 100%;
+    margin: 0 auto;
+    padding: var(--spacing-xl) var(--spacing-md) var(--spacing-lg);
+    text-align: center;
+}
+
+.site-footer p {
+    font-size: 0.875rem;
+    color: var(--color-foreground-light);
+}
+
+/* Responsive Design */
+@media (max-width: 680px) {
+    .site-header {
+        flex-direction: column;
+        gap: var(--spacing-sm);
+        text-align: center;
+    }
+
+    .about-section h1 {
+        font-size: 1.75rem;
+    }
+
+    body {
+        font-size: 1rem;
+    }
+}
+
+/* Links */
+a {
+    color: var(--color-primary);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 2px;
+}
+
+a:hover {
+    color: var(--color-secondary);
+}
+
+/* Selection */
+::selection {
+    background-color: var(--color-primary);
+    color: white;
+}
